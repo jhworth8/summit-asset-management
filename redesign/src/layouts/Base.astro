@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
+import LegalBar from '../components/LegalBar.astro';
 import LogoTransition from '../components/LogoTransition.astro';
 
 import { firm } from '../data/site';
@@ -122,5 +123,6 @@ const businessData = isHome && {
     </main>
     <Footer />
     <BackToTop />
+    <LegalBar />
   </body>
 </html>

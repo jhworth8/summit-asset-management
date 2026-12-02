@@ -14,7 +14,8 @@ const year = new Date().getFullYear();
 
       <address>
         <span>Visit</span>
-        {firm.street}<br />
+        {/* Wrap only between parts ("5100 Wheelis Drive, / Suite 107"), never inside one. */}
+        {firm.street.split(', ').map((part, i, all) => <><span class="no-break">{part}{i < all.length - 1 && ','}</span>{i < all.length - 1 && ' '}</>)}<br />
         {firm.city}, {firm.state} {firm.zip}
       </address>
 
@@ -52,6 +53,10 @@ const year = new Date().getFullYear();
     gap: 2.5rem;
   }
 
+  .no-break {
+    white-space: nowrap;
+  }
+
   .footer-brand img {
     width: auto;
     height: 2.25rem;
@@ -72,7 +77,7 @@ const year = new Date().getFullYear();
     line-height: 1.65;
   }
 
-  .footer-main address > span,
+  .footer-main address > span:first-child,
   .footer-contact > span {
     display: block;
     margin-bottom: 0.8rem;
