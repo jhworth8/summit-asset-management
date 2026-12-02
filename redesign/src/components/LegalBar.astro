@@ -17,8 +17,8 @@ const here = Astro.url.pathname.replace(/\/$/, '');
   {links.map((link) => {
     const href = p(link.href);
     return (
-      <a href={href} aria-current={here === href.replace(/\/$/, '') ? 'page' : undefined}>
-        <span class="label-long">{link.long}</span>
+      <a href={href} aria-label={link.long} aria-current={here === href.replace(/\/$/, '') ? 'page' : undefined}>
+        <span class="label-long" aria-hidden="true">{link.long}</span>
         <span class="label-short" aria-hidden="true">{link.short}</span>
       </a>
     );
@@ -70,7 +70,8 @@ const here = Astro.url.pathname.replace(/\/$/, '');
     outline-offset: -4px;
   }
 
-  /* Full names where there is room, short ones on phones. */
+  /* Full names where there is room, short ones on phones. Screen readers
+     always hear the full name (aria-label). */
   .label-short {
     display: none;
   }
@@ -81,12 +82,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
     }
 
     .label-long {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+      display: none;
     }
 
     .label-short {
