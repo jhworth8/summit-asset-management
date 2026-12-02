@@ -1222,7 +1222,7 @@
   }
 
   const css = `
-    .summit-ui { position: fixed; z-index: 2147483000; left: max(12px, env(safe-area-inset-left, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; max-width: min(48rem, calc(100vw - 24px)); font: 500 15px/1.4 Karla, "Segoe UI", system-ui, sans-serif; color: #fff; }
+    .summit-ui { position: fixed; z-index: 2147483000; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(var(--legal-bar-h, 0px) + max(12px, env(safe-area-inset-bottom, 0px))); display: grid; gap: 8px; max-width: min(48rem, calc(100vw - 24px)); font: 500 15px/1.4 Karla, "Segoe UI", system-ui, sans-serif; color: #fff; }
     .summit-bar, .summit-panel, .summit-pill, .summit-msg { background: #172f40; border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 12px 32px rgb(5 15 22 / 0.35); border-radius: 10px; }
     .summit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; }
     .summit-badge { padding: 3px 8px; border-radius: 999px; background: #a51d35; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }

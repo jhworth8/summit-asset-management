@@ -57,8 +57,14 @@
     scroll-behavior: smooth;
   }
 
+  :root {
+    /* Height of the always-visible bar of regulatory links (LegalBar). */
+    --legal-bar-h: 2.6rem;
+  }
+
   body {
     margin: 0;
+    padding-bottom: calc(var(--legal-bar-h) + env(safe-area-inset-bottom, 0px));
     overflow-x: hidden;
     background: var(--color-paper);
     color: var(--color-ink);
@@ -173,7 +179,7 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    min-height: calc(100svh - 4.8rem);
+    min-height: calc(100svh - 4.8rem - var(--legal-bar-h));
     overflow: hidden;
     background: #15191c;
   }
@@ -185,7 +191,7 @@
     .video-hero:not(.is-unpinned) {
       position: sticky;
       top: 4.8rem;
-      height: calc(100svh - 4.8rem);
+      height: calc(100svh - 4.8rem - var(--legal-bar-h));
     }
 
     .video-hero .video-hero-content {
@@ -831,7 +837,7 @@
   }
 
   .video-hero {
-    min-height: calc(100svh - 4.25rem);
+    min-height: calc(100svh - 4.25rem - var(--legal-bar-h));
   }
 
   .video-hero .hero-media::after {
