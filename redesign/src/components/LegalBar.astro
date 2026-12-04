@@ -1,0 +1,98 @@
+---
+// A slim bar fixed to the bottom of every page so Form CRS, the privacy
+// notice and the disclosures are always one click away, without scrolling
+// to the footer. Its height is --legal-bar-h (global.css); the page, the
+// back-to-top button and the editor's buttons leave that much room for it.
+import { p } from '../utils/paths';
+
+const links = [
+  { href: '/client-relationship-summary', short: 'Form CRS', long: 'Client Relationship Summary (Form CRS)' },
+  { href: '/privacy-notice', short: 'Privacy Notice', long: 'Privacy Notice' },
+  { href: '/disclosure', short: 'Disclosures', long: 'Disclosures' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<nav class="legal-bar" aria-label="Regulatory documents">
+  {links.map((link) => {
+    const href = p(link.href);
+    return (
+      <a href={href} aria-label={link.long} aria-current={here === href.replace(/\/$/, '') ? 'page' : undefined}>
+        <span class="label-long" aria-hidden="true">{link.long}</span>
+        <span class="label-short" aria-hidden="true">{link.short}</span>
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .legal-bar {
+    position: fixed;
+    z-index: 40;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--legal-bar-h);
+    padding: 0 0.75rem env(safe-area-inset-bottom, 0px);
+    background: var(--color-board);
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.16), 0 -0.5rem 1.5rem rgb(23 47 64 / 0.12);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .legal-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--legal-bar-h);
+    padding: 0 0.85rem;
+    color: rgb(255 255 255 / 0.88);
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+    text-underline-offset: 0.22em;
+    white-space: nowrap;
+  }
+
+  .legal-bar a + a {
+    border-left: 1px solid rgb(255 255 255 / 0.22);
+  }
+
+  .legal-bar a:hover,
+  .legal-bar a[aria-current='page'] {
+    color: white;
+    text-decoration-color: currentColor;
+  }
+
+  .legal-bar a:focus-visible {
+    outline: 2px solid var(--color-crimson-light);
+    outline-offset: -4px;
+  }
+
+  /* Full names where there is room, short ones on phones. Screen readers
+     always hear the full name (aria-label). */
+  .label-short {
+    display: none;
+  }
+
+  @media (max-width: 40rem) {
+    .legal-bar a {
+      padding: 0 0.7rem;
+    }
+
+    .label-long {
+      display: none;
+    }
+
+    .label-short {
+      display: inline;
+    }
+  }
+
+  @media print {
+    .legal-bar {
+      display: none;
+    }
+  }
+</style>
