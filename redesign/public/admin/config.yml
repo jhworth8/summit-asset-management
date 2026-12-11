@@ -518,7 +518,8 @@ collections:
             fields:
               - { name: heading, label: Heading, widget: string }
               - { name: intro, label: First sentence, widget: text }
-              - { name: body, label: Schwab disclosure (shown in italics), widget: text }
+              - { name: body, label: Schwab disclosure (word for word as Schwab requires), widget: text }
+              - { name: bold, label: Sentences of the disclosure shown in bold, widget: text, required: false }
               - { name: backLabel, label: Go back button, widget: string }
               - { name: continueLabel, label: Continue button, widget: string }
 

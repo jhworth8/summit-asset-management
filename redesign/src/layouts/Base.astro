@@ -8,6 +8,7 @@ import LegalBar from '../components/LegalBar.astro';
 import LogoTransition from '../components/LogoTransition.astro';
 
 import { firm } from '../data/site';
+import editorSettings from '../../public/editor/settings.json';
 import { p } from '../utils/paths';
 
 interface Props {
@@ -79,6 +80,9 @@ const businessData = isHome && {
     <link rel="preload" href={p('/fonts/karla-latin-400.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={p('/fonts/karla-latin-700.woff2')} as="font" type="font/woff2" crossorigin />
     <ClientRouter fallback="swap" />
+    {/* The on-page editor can be switched off with "editing": false in
+        public/editor/settings.json (off while Schwab reviews the site). */}
+    {editorSettings.editing !== false && (
     <script is:inline define:vars={{ editorSrc: p('/editor/editor.js'), editorBase: import.meta.env.BASE_URL, adminUrl: p('/admin/') }}>
       // On-page editor (public/editor/editor.js). Loaded only for someone who
       // opened a page with ?edit or has signed in on this computer before;
@@ -97,6 +101,7 @@ const businessData = isHome && {
         /* storage blocked: editing unavailable, site unaffected */
       }
     </script>
+    )}
     <script is:inline>
       // Browsers restore scroll position on reload. On a page whose argument
       // lives at the top, refreshing into the middle reads as a bug. Reloads
