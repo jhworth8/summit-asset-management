@@ -1,12 +1,14 @@
 ---
-// The notice shown before a visitor leaves for Schwab's website. It appears
-// as a pop-up on the Client Access page, and as its own page when the link
-// is opened in a new tab or without JavaScript, so nobody skips it.
+// The "Important Notice" shown before a visitor leaves for Schwab's website,
+// on its own page (/client-access/schwab), the click-through disclosure page
+// Schwab's linking guidelines ask for. It is the same page on computers,
+// tablets and phones.
 //
 // Schwab's linking guidelines (Exhibit A of its linking agreement) require:
 // disclosure text verbatim, 12-point font, black text, a white page
 // background, "Continue" to www.schwaballiance.com in a new browser window,
 // and "Go Back" to the firm's website. Keep it that way when restyling.
+// The text is set in points (12pt) so it stays 12-point on every screen.
 interface Props {
   notice: {
     heading: string;
@@ -18,13 +20,11 @@ interface Props {
     continueLabel: string;
   };
   url: string;
-  // 'dialog': inside the pop-up (Go Back closes it).
-  // 'page': on the stand-alone page (Go Back links to backHref).
-  mode: 'dialog' | 'page';
-  backHref?: string;
+  // Where "Go Back" leads (the Client Access page).
+  backHref: string;
 }
 
-const { notice, url, mode, backHref = '' } = Astro.props;
+const { notice, url, backHref } = Astro.props;
 
 const bold = notice.bold?.trim() || '';
 const at = bold ? notice.body.indexOf(bold) : -1;
@@ -33,21 +33,13 @@ const parts = at >= 0
   : { before: notice.body, bold: '', after: '' };
 ---
 
-<div class:list={['exit-notice', `is-${mode}`]}>
-  {mode === 'dialog' ? (
-    <h2 id="schwab-notice-heading" tabindex="-1" autofocus>{notice.heading}</h2>
-  ) : (
-    <h1>{notice.heading}</h1>
-  )}
+<div class="exit-notice">
+  <h1>{notice.heading}</h1>
   <p class="exit-intro">{notice.intro}</p>
   <p class="exit-terms">{parts.before}{parts.bold && <strong>{parts.bold}</strong>}{parts.after}</p>
   <div class="exit-actions">
-    {mode === 'dialog' ? (
-      <button type="button" class="exit-back" data-exit-back>{notice.backLabel}</button>
-    ) : (
-      <a href={backHref} class="exit-back">{notice.backLabel}</a>
-    )}
-    <a href={url} target="new" class="exit-continue" data-exit-continue>
+    <a href={backHref} class="exit-back">{notice.backLabel}</a>
+    <a href={url} target="new" class="exit-continue">
       {notice.continueLabel}
       <span class="visually-hidden">(opens Schwab’s website in a new window)</span>
     </a>
@@ -56,24 +48,20 @@ const parts = at >= 0
 
 <style>
   .exit-notice {
+    max-width: 48rem;
+    margin-inline: auto;
     background: #ffffff;
     color: #000000;
     font-family: var(--font-sans);
     font-size: 12pt;
     font-style: normal;
     line-height: 1.5;
+    /* Stop phone browsers from enlarging the text, so it stays 12-point. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
-  .exit-notice.is-dialog {
-    padding: 2rem 1.5rem 0;
-  }
-
-  .exit-notice.is-page {
-    max-width: 48rem;
-  }
-
-  .exit-notice h1,
-  .exit-notice h2 {
+  .exit-notice h1 {
     margin: 0;
     color: #000000;
     font-family: inherit;
@@ -82,10 +70,6 @@ const parts = at >= 0
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: uppercase;
-  }
-
-  .exit-notice h2:focus {
-    outline: none;
   }
 
   .exit-intro,
@@ -97,14 +81,6 @@ const parts = at >= 0
 
   .exit-terms strong {
     font-weight: 700;
-  }
-
-  /* In the pop-up the two buttons stay in view while the text scrolls. */
-  .is-dialog .exit-actions {
-    position: sticky;
-    bottom: 0;
-    padding: 1rem 0 1.5rem;
-    background: #ffffff;
   }
 
   .exit-actions {
@@ -144,14 +120,6 @@ const parts = at >= 0
   }
 
   @media (min-width: 40rem) {
-    .exit-notice.is-dialog {
-      padding: 2.5rem 2.5rem 0;
-    }
-
-    .is-dialog .exit-actions {
-      padding-bottom: 2rem;
-    }
-
     .exit-back,
     .exit-continue {
       flex: 0 0 auto;

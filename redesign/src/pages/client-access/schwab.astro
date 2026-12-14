@@ -1,8 +1,7 @@
 ---
-// Stand-alone version of the "Important Notice" shown before leaving for
-// Schwab. Visitors normally see it as a pop-up on the Client Access page;
-// this page covers the link being opened in a new tab or without JavaScript.
-// Schwab requires a white page with black 12-point text, so this page skips
+// The "Important Notice" shown before leaving for Schwab: the Schwab button
+// on the Client Access page opens this page on every device. Schwab requires
+// a white page with black 12-point text, so this page skips
 // the dark page banner the other pages use.
 import Base from '../../layouts/Base.astro';
 import SchwabNotice from '../../components/SchwabNotice.astro';
@@ -16,7 +15,7 @@ const notice = content.schwabNotice;
   description="You are leaving the Summit Asset Management website for Charles Schwab & Co., Inc."
 >
   <div class="schwab-notice-page">
-    <SchwabNotice notice={notice} url={content.schwab.url} mode="page" backHref={p('/client-access')} />
+    <SchwabNotice notice={notice} url={content.schwab.url} backHref={p('/client-access')} />
   </div>
 </Base>
 
