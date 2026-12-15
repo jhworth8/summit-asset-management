@@ -14,9 +14,12 @@ import { p } from '../utils/paths';
 interface Props {
   title: string;
   description: string;
+  // A plain white page with no site footer (the Schwab notice page: Schwab
+  // asks for a white page background).
+  plain?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, plain = false } = Astro.props;
 // Keep the GitHub Pages preview out of search engines; only the official
 // domain should be indexed.
 const isOfficialDomain = Astro.site?.hostname.endsWith('summitassetmanagement.com') ?? false;
@@ -120,14 +123,14 @@ const businessData = isHome && {
       }
     </script>
   </head>
-  <body id="top">
+  <body id="top" class:list={[{ 'plain-page': plain }]}>
     <LogoTransition />
     <Header />
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <BackToTop />
+    {!plain && <Footer />}
+    {!plain && <BackToTop />}
     <LegalBar />
   </body>
 </html>

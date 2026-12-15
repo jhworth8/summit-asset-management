@@ -1,8 +1,8 @@
 ---
 // The "Important Notice" shown before leaving for Schwab: the Schwab button
 // on the Client Access page opens this page on every device. Schwab requires
-// a white page with black 12-point text, so this page skips
-// the dark page banner the other pages use.
+// a white page with black 12-point text, so this page skips the dark page
+// banner and the navy footer the other pages use.
 import Base from '../../layouts/Base.astro';
 import SchwabNotice from '../../components/SchwabNotice.astro';
 import content from '../../content/pages/client-access.json';
@@ -13,6 +13,7 @@ const notice = content.schwabNotice;
 <Base
   title={`${notice.heading} | Summit Asset Management`}
   description="You are leaving the Summit Asset Management website for Charles Schwab & Co., Inc."
+  plain
 >
   <div class="schwab-notice-page">
     <SchwabNotice notice={notice} url={content.schwab.url} backHref={p('/client-access')} />
@@ -20,6 +21,10 @@ const notice = content.schwabNotice;
 </Base>
 
 <style>
+  :global(body.plain-page) {
+    background: #ffffff;
+  }
+
   .schwab-notice-page {
     padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
     background: #ffffff;
